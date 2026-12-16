@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cermat Bermedia: Jangan Asal Share!</title>
+<meta name="claude:search" content="Modul e-learning mikrolearning interaktif untuk siswa kelas X tentang mengenali dan memverifikasi hoaks di media sosial. Siswa membaca materi, mengklasifikasi pesan hoaks atau fakta, mengerjakan kuis, dan mendapat lencana Detektif Hoaks. Tampilan bersih seperti lembar investigasi. Mirip modul literasi digital atau kuis H5P.">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pri:#0a2463;--ink:#0a1f4d;--paper:#d9f4ff;--card:#fff;--line:#7fd0f5;--hoax:#e5383b;--fact:#12a36b;--mark:#ffc933;--soft:#bfeaff;--muted:#3f6285;--ac:#0a2463;--b1:#d7ecff;--b2:#cfe3ff;--b3:#d8ffe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;background:var(--paper)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;line-height:1.12;margin:0 0 .5em}
+h1{font-size:2.6rem;font-weight:800;color:var(--pri)}
+h2{font-size:1.7rem;font-weight:800}h3{font-size:1.1rem;font-weight:600}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:#0a2463;color:#fff;padding:10px 18px;z-index:5;box-shadow:0 4px 16px -6px rgba(10,36,99,.6)}
+.hd{max-width:640px;margin:auto;display:flex;justify-content:space-between;align-items:center;font-size:.9rem;font-weight:600}
+.bar{height:8px;background:rgba(255,255,255,.3);max-width:640px;margin:6px auto 0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffe066;border-radius:6px;transition:width .4s}
+.mu{min-height:34px;padding:2px 10px;margin-left:8px;border-radius:999px;border:0;background:rgba(255,255,255,.25);color:#fff}
+main{max-width:640px;margin:auto;padding:22px 18px 20px}
+#app.in>*{animation:rise .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.hero{font-size:4.6rem;line-height:1;animation:bob 2.4s ease-in-out infinite;display:inline-block}
+.card{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--ac);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 10px 22px -14px rgba(10,36,99,.5)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.meta span{background:var(--ac);color:#fff;border-radius:999px;padding:4px 14px;font-size:.9rem;font-weight:600}
+button{font:inherit;cursor:pointer;border:2px solid var(--ac);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px;min-height:44px;transition:transform .08s}
+button:active{transform:translateY(2px)}
+button.go{background:#0a2463;color:#fff;border:0;border-radius:999px;font-weight:700;padding:10px 22px;box-shadow:0 5px 0 #061640}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card)}
+.opt.sel{background:color-mix(in srgb,var(--ac) 18%,var(--card));box-shadow:inset 0 0 0 2px var(--ac)}
+.ok{border-color:var(--fact)!important;background:color-mix(in srgb,var(--fact) 16%,var(--card))!important}
+.bad{border-color:var(--hoax)!important;background:color-mix(in srgb,var(--hoax) 14%,var(--card))!important}
+.chat{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--ac);border-radius:14px;padding:10px 14px;margin:12px 0}
+.chat small,.src{color:var(--muted);font-size:.85rem;display:block}
+.pollbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
+.pollbar b{display:block;height:16px;background:var(--pri);border-radius:8px}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.bucket{min-height:90px;border:3px dashed var(--line);border-radius:16px;padding:8px;text-align:center}
+.bucket.h{border-color:var(--hoax);background:color-mix(in srgb,var(--hoax) 10%,transparent)}
+.bucket.f{border-color:var(--fact);background:color-mix(in srgb,var(--fact) 10%,transparent)}
+.bucket h3{margin:0 0 4px}
+.badge{width:130px;height:130px;border-radius:50%;background:#ffc933;color:#3a2300;display:grid;place-items:center;text-align:center;font:800 1.05rem "Bricolage Grotesque",sans-serif;border:6px solid #fff;box-shadow:0 8px 24px -6px rgba(255,159,28,.8);margin:10px 0;animation:bob 2.4s ease-in-out infinite}
+.score{font:800 4.5rem "Bricolage Grotesque",sans-serif;line-height:1;color:var(--pri)}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.cert{border:5px double var(--ac);padding:18px;text-align:center;border-radius:14px;margin:14px 0;background:var(--card)}
+.hint{font-size:.9rem;color:var(--muted)}
+footer{max-width:640px;margin:0 auto;padding:18px 18px 28px;text-align:center;font-size:.85rem;color:var(--muted);border-top:2px dashed var(--line)}
+footer b{color:var(--ink)}
+@media (max-width:480px){h1{font-size:2.1rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd"><span>🕵️ Cermat Bermedia</span><span><span id="step">Adegan 1 dari 9</span><button id="mu" class="mu" onclick="mute()" aria-label="Nyalakan atau matikan suara">🔊</button><button id="mb" class="mu" onclick="music()" aria-label="Nyalakan atau matikan musik">🎵</button></span></div><div class="bar"><i id="fill"></i></div></header>
+<main id="app"></main>
+<footer>Dikembangkan oleh<br><b>Jernih Ilham</b> (NIM H0725326) &amp; <b>Sri Karmila</b> (NIM H0725302)<br>Pendidikan Teknologi Informasi · FKIP · Universitas Sulawesi Barat · 2026</footer>
+<script>
+var S={sim:{s:0,ex:{},mk:{},chk:0,k:null,a:null},n:0,name:'',poll:null,cards:{},ceknote:false,cek:null,place:{},sel:null,pts:0,hints:0,qa:{},qdone:false,tries:0,done:false};
+var app=document.getElementById('app');
+var MSG=[
+{t:'BREAKING!! Besok semua sekolah diliburkan 1 bulan. SEBARKAN sebelum dihapus!!',s:'Sumber: tidak ada · Tanggal: tidak ada',a:'h',w:'Tidak ada sumber dan tanggal, bernada mendesak: ciri hoaks.'},
+{t:'Pendaftaran ekskul semester genap dibuka 15–20 Desember. Daftar lewat laman resmi sekolah.',s:'Sumber: akun resmi sekolah, juga dimuat di situs sekolah · Tanggal: 10 Des 2026',a:'f',w:'Sumber jelas, ada tanggal, dan bisa dicocokkan dengan situs sekolah.'},
+{t:'Minum air rebusan daun X tiap pagi, diabetes sembuh total tanpa obat! Dokter tidak mau kamu tahu ini!',s:'Sumber: “katanya dari seorang profesor” · Tanggal: tidak ada',a:'h',w:'Judul provokatif, tanpa sumber yang bisa dicek, dan menjanjikan hal yang berlebihan.'},
+{t:'Hujan lebat berpotensi terjadi di wilayah kita tiga hari ke depan. Warga diminta waspada banjir.',s:'Sumber: situs resmi lembaga cuaca nasional · Tanggal: 11 Des 2026',a:'f',w:'Berasal dari lembaga resmi, bernada tenang, dan ada tanggalnya.'},
+{t:'Selamat! Kamu dapat bantuan Rp2 juta untuk pelajar. Klik bit.ly/xxxx dan isi data sekarang!',s:'Sumber: tautan pendek tanpa nama instansi · Tanggal: tidak ada',a:'h',w:'Tautan pendek yang meminta data pribadi adalah ciri penipuan.'}];
+var Q=[
+{g:1,q:'Mana yang termasuk ciri informasi hoaks?',o:['Menyebut sumber dan tanggal dengan jelas','Judul memancing emosi dan meminta disebarkan cepat','Isinya sama dengan situs resmi','Ditulis dengan bahasa netral'],c:1,e:'Judul provokatif dan desakan menyebarkan adalah ciri hoaks.'},
+{g:1,q:'Pesan: “Air kelapa campur garam sembuhkan semua penyakit. Dokter menyembunyikannya.” Apa ciri hoaksnya?',o:['Tanpa sumber jelas dan menjanjikan hal berlebihan','Terlalu pendek','Memakai tanda baca','Dikirim malam hari'],c:0,e:'Klaim berlebihan tanpa sumber yang bisa diperiksa.'},
+{g:2,q:'Kamu sudah mencari sumber sebuah berita, tetapi tidak ada media tepercaya yang memuatnya. Langkah CEK berikutnya?',o:['Langsung percaya','Konfirmasi silang di situs pemeriksa fakta','Tanya satu teman lalu bagikan','Abaikan semua langkah'],c:1,e:'K = Konfirmasi silang, misalnya di turnbackhoax.id.'},
+{g:2,q:'Kamu menerima pesan: “Tautan bantuan Rp2 juta untuk semua pelajar. Klik sekarang!” Manakah langkah pertama yang paling tepat?',o:['Langsung klik dan isi data','Teruskan ke grup teman','Tunggu konfirmasi dari teman','Cari sumber resmi dan cek di situs instansi terkait'],c:3,e:'C = Cari sumber. Jangan klik tautan sebelum memastikan asalnya.'},
+{g:3,q:'Tantemu membagikan pesan kesehatan palsu di grup keluarga. Kamu sudah memeriksanya dan terbukti hoaks. Tindakan paling bertanggung jawab?',o:['Diam saja','Sampaikan dengan sopan sambil menautkan hasil pemeriksa fakta','Ikut membagikan agar ramai','Keluar dari grup'],c:1,e:'Meluruskan dengan sopan dan bukti membantu keluarga tanpa menyinggung.'},
+{g:3,q:'Kamu menerima kabar mengejutkan, tetapi belum sempat memeriksanya. Apa yang paling tepat?',o:['Bagikan dulu, hapus kalau salah','Tunda membagikan sampai selesai verifikasi','Bagikan hanya ke teman dekat','Bagikan dengan tulisan “katanya”'],c:1,e:'Tunda dulu. Membagikan sebelum memeriksa membuat hoaks cepat menyebar.'}];
+var GOAL=['','mengenali ciri hoaks','menerapkan langkah CEK','menentukan tindakan yang tepat'];
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nav(back,next,label,dis){return '<div class="nav"><button '+(back?'onclick="go('+(S.n-1)+')"':'disabled')+'>Kembali</button><button class="go" id="nx" '+(dis?'disabled':'')+' onclick="go('+(S.n+1)+')">'+label+'</button></div>'}
+function go(n){S.n=n;draw();window.scrollTo(0,0)}
+function enable(){var b=document.getElementById('nx');if(b)b.disabled=false}
+
+var V=[
+function(){return '<div class="hero">🕵️</div><h1>Cermat Bermedia: Jangan Asal Share!</h1><p>Belajar mengenali dan memverifikasi informasi sebelum membagikannya.</p><div class="meta"><span>Informatika / PPKn</span><span>Kelas X SMA/SMK/MA</span><span>±35 menit</span></div><div class="card"><h3>Cara memakai modul</h3><p>1. Baca isi tiap layar dan tekan tombol di bagian bawah.<br>2. Kerjakan semua aktivitas untuk mengumpulkan poin.<br>3. Boleh mengulang kapan saja.<br>🔊 🎵 Ketuk tombol di bagian atas untuk mematikan suara dan musik.</p></div><label for="nm"><b>Namamu</b></label><input type="text" id="nm" value="'+esc(S.name)+'" placeholder="Contoh: Raka" oninput="S.name=this.value"><div class="nav"><span></span><button class="go" onclick="go(1)">Mulai belajar</button></div>'},
+function(){return '<h2>🎯 '+(S.name?'Halo, '+esc(S.name)+'! ':'')+'Apa yang akan kamu capai?</h2><p>Di akhir modul ini kamu mampu:</p><div class="card">Mengenali minimal tiga ciri informasi hoaks.</div><div class="card">Memverifikasi informasi dengan langkah CEK.</div><div class="card">Memutuskan tindakan tepat sebelum membagikan.</div><p>Hadiahnya: lencana <b>Detektif Hoaks</b> dan sertifikat digital. Hoaks bisa merugikan keluarga dan temanmu, jadi kemampuan ini berguna setiap hari.</p><label><input type="checkbox" onchange="document.getElementById(\'nx\').disabled=!this.checked"> Saya paham tujuannya</label>'+nav(1,1,'Lanjut ke pemantik',1)},
+function(){var c=S.poll;var res='';if(c!==null){var d=[28,17,55];d[c]+=1;res='<h3>Hasil polling kelas</h3>'+['Langsung share','Abaikan saja','Cek dulu kebenarannya'].map(function(l,i){return '<div class="pollbar"><b style="width:'+d[i]*1.6+'px"></b>'+d[i]+'% '+l+'</div>'}).join('')+'<p><b>Bagaimana kamu bisa tahu pesan ini benar atau tidak?</b> Mari cari tahu.</p>'}
+return '<h2>💬 Pesan di grup keluarga</h2><div class="chat"><small>Grup Keluarga Besar · diteruskan</small>Air rebusan daun X sembuhkan diabetes, tidak perlu obat dokter! Sebarkan ke semua keluarga kamu!</div><p><b>Apa yang akan kamu lakukan?</b></p>'+['Langsung share','Abaikan saja','Cek dulu kebenarannya, baru balas'].map(function(l,i){return '<button class="opt'+(c===i?' sel':'')+'" onclick="S.poll='+i+';draw()">'+l+'</button>'}).join('')+'<div class="card" '+(c===null?'hidden':'')+'>'+res+'</div><p class="hint">Belum ada jawaban benar atau salah di sini.</p>'+nav(1,1,'Kirim jawaban',c===null)},
+function(){var K=[['Judul provokatif','Judul berteriak, memakai huruf kapital dan tanda seru, atau menjanjikan hal ajaib.'],['Tanpa sumber jelas','Tidak ada nama penulis, media, atau tanggal yang bisa diperiksa.'],['Memancing emosi','Membuat takut, marah, atau panik agar kamu cepat menyebarkan.'],['C: Cari sumber','Siapa yang membuat pesan ini? Apakah ada tanggal dan tautan asli?'],['E: Evaluasi isi','Apakah isinya masuk akal, tidak berlebihan, dan tidak bernada memaksa?'],['K: Konfirmasi silang','Cocokkan dengan media tepercaya atau situs pemeriksa fakta seperti turnbackhoax.id.']];
+var n=Object.keys(S.cards).length;
+var h='<h2>🔍 Kenali ciri hoaks dan terapkan CEK</h2><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 120 70" width="140" role="img" aria-label="Ilustrasi ponsel dengan tanda peringatan"><rect x="40" y="4" width="40" height="62" rx="7" fill="#0a2463"/><rect x="45" y="12" width="30" height="42" rx="3" fill="#fff"/><path d="M60 20l11 20H49z" fill="#ffc933" stroke="#0a1f4d" stroke-width="2"/><rect x="59" y="26" width="2" height="8" fill="#0a1f4d"/><circle cx="60" cy="37" r="1.3" fill="#0a1f4d"/><circle cx="60" cy="59" r="2" fill="#fff"/></svg><p style="flex:1;min-width:200px"><b>Hoaks</b> adalah informasi palsu yang dibuat seolah-olah benar. Hoaks cepat menyebar karena kita sering membagikannya tanpa memeriksa, apalagi bila datang dari orang terdekat.</p></div><div class="card" id="anim"></div><p>Setelah menonton animasi, ketuk setiap kartu untuk membukanya ('+n+'/6).</p>';
+K.forEach(function(k,i){var o=S.cards[i];h+='<button class="opt'+(o?' ok':'')+'" onclick="S.cards['+i+']=1;draw()"><b>'+k[0]+'</b>'+(o?'<br>'+k[1]:'')+'</button>'});
+var q=S.cek;h+='<div class="card"><h3>Cek pemahaman</h3><p>Pesan tanpa sumber dan tanggal, tetapi sangat meyakinkan. Apa yang tepat?</p>'+['Percaya karena banyak yang membagikan','Cari sumber dan cek di pemeriksa fakta'].map(function(l,i){return '<button class="opt'+(q===i?(i===1?' ok':' bad'):'')+'" onclick="S.cek='+i+';snd(\''+(i===1?'ok':'bad')+'\');draw()">'+l+'</button>'}).join('')+(q===null?'':q===1?'<p>Benar! Sumber yang jelas bisa diperiksa, jumlah pembagi tidak membuktikan kebenaran.</p>':'<p>Belum tepat. Banyaknya pembagi tidak membuktikan kebenaran. Buka kembali kartu C dan K di atas.</p>')+'</div>';
+return h+nav(1,1,'Lanjut ke aktivitas',!(n===6&&S.cek===1))},
+function(){var left=MSG.filter(function(m,i){return !S.place[i]});var cur=S.sel;var ok=Object.keys(S.place).filter(function(i){return S.place[i]===MSG[i].a}).length;
+var h='<h2>🕵️ Misi Detektif Hoaks</h2><p>Pilih sebuah pesan, lalu ketuk kotak <b>Hoaks</b> atau <b>Fakta</b>. Di komputer kamu juga bisa menyeretnya. Poin: <b>'+S.pts+'</b></p>';
+MSG.forEach(function(m,i){if(S.place[i]!==undefined)return;h+='<div class="chat" draggable="true" ondragstart="event.dataTransfer.setData(\'t\','+i+')" style="'+(cur===i?'outline:3px solid var(--mark)':'')+';cursor:pointer" onclick="S.sel='+i+';draw()">'+esc(m.t)+'<span class="src">'+esc(m.s)+'</span></div>'});
+h+='<div class="buckets">'+['h','f'].map(function(b){return '<div class="bucket '+b+'" ondragover="event.preventDefault()" ondrop="drop('+"'"+b+"'"+',event)"><h3>'+(b==='h'?'Hoaks':'Fakta')+'</h3><button onclick="put('+"'"+b+"'"+')" '+(cur===null?'disabled':'')+'>Taruh di sini</button></div>'}).join('')+'</div>';
+Object.keys(S.place).forEach(function(i){var m=MSG[i],good=S.place[i]===m.a;h+='<div class="card '+(good?'ok':'bad')+'"><b>'+(good?'Benar':'Belum tepat')+'</b> (kamu pilih '+(S.place[i]==='h'?'Hoaks':'Fakta')+', jawabannya '+(m.a==='h'?'Hoaks':'Fakta')+'). '+m.w+'</div>'});
+h+='<button onclick="hint()">Bantuan CEK (−0,5 poin)</button><p class="hint" id="hn"></p>';
+if(Object.keys(S.place).length===5)h+='<p><b>Selesai!</b> '+ok+' dari 5 benar. <button onclick="S.place={};S.pts=0;S.sel=null;draw()">Ulangi aktivitas</button></p>';
+return h+nav(1,1,'Lanjut ke simulasi',Object.keys(S.place).length<5)},
+function(){var m=S.sim,s=m.s;
+var h='<h2>🔬 Simulasi Investigasi</h2><p>Kamu menerima pesan ini. Selesaikan investigasinya dengan langkah CEK.</p><div class="chat"><small>Nomor tidak dikenal · diteruskan berkali-kali</small><b>BERITA TERBARU!!</b> Kuota gratis 50GB untuk semua pelajar! Klik <u>kuota-pelajar-gratis.xyz/daftar</u>, isi data pribadi sebelum kuota habis. Sebarkan ke 10 teman agar berhasil!</div><p class="hint">'+['C','E','K','Keputusan'].map(function(x,i){return i===s?'<b>['+x+']</b>':(i<s?'✔ '+x:x)}).join(' → ')+'</p>';
+if(s===0){var X=[['Lihat pengirim','Nomor tidak dikenal dan bukan akun resmi instansi.'],['Periksa tautan','Alamat berakhiran .xyz, bukan situs resmi pemerintah atau operator seluler.'],['Cari tanggal dan nama instansi','Tidak ada tanggal dan tidak ada instansi yang bertanggung jawab.']];var c=Object.keys(m.ex).length;
+h+='<div class="card"><h3>C: Cari sumber</h3><p>Ketuk tiap petunjuk untuk menyelidiki ('+c+'/3).</p>'+X.map(function(x,i){var o=m.ex[i];return '<button class="opt'+(o?' ok':'')+'" onclick="S.sim.ex['+i+']=1;draw()"><b>'+x[0]+'</b>'+(o?'<br>'+x[1]:'')+'</button>'}).join('')+'<button class="go" '+(c<3?'disabled':'')+' onclick="S.sim.s=1;draw()">Lanjut ke E</button></div>'}
+if(s===1){var CH=[['BERITA TERBARU!!',1],['kuota gratis 50GB',1],['untuk semua pelajar',0],['isi data pribadi',1],['sebelum kuota habis',1],['sebarkan ke 10 teman',1]];var r=0,w=0;CH.forEach(function(x,i){if(m.mk[i]){if(x[1])r++;else w++}});
+h+='<div class="card"><h3>E: Evaluasi isi</h3><p>Ketuk bagian yang mencurigakan, lalu periksa.</p><div>'+CH.map(function(x,i){var cl=m.chk?(m.mk[i]?(x[1]?' ok':' bad'):(x[1]?' sel':'')):(m.mk[i]?' sel':'');return '<button class="opt'+cl+'" style="display:inline-block;width:auto;margin:4px 4px 4px 0" '+(m.chk?'':'onclick="S.sim.mk['+i+']=!S.sim.mk['+i+'];draw()"')+'>'+x[0]+'</button>'}).join('')+'</div>'+(m.chk?'<p><b>Kamu menandai '+r+' dari 5 ciri dengan benar'+(w?', dan '+w+' tanda keliru':'')+'.</b> Cirinya: judul berteriak, janji terlalu bagus, meminta data pribadi, desakan waktu, dan memaksa menyebarkan. Yang terlewat diberi warna.</p><button class="go" onclick="S.sim.s=2;draw()">Lanjut ke K</button>':'<button class="go" onclick="S.sim.chk=1;draw()">Periksa tandaku</button>')+'</div>'}
+if(s===2){h+='<div class="card"><h3>K: Konfirmasi silang</h3><p>Ke mana kamu mencocokkan informasi ini?</p>'+['Tanya di grup teman','Cek situs pemeriksa fakta dan situs resmi instansi','Lihat jumlah like dan share'].map(function(l,i){return '<button class="opt'+(m.k===i?(i===1?' ok':' bad'):'')+'" onclick="S.sim.k='+i+';draw()">'+l+'</button>'}).join('')+(m.k===null?'':m.k===1?'<p><b>Hasil:</b> tidak ada pengumuman resmi tentang kuota gratis ini. Polanya dikenal sebagai penipuan berkedok bantuan. Kesimpulan: hoaks.</p><button class="go" onclick="S.sim.s=3;draw()">Lanjut ke keputusan</button>':'<p>Belum tepat. Pendapat teman dan jumlah like bukan bukti. Coba sumber yang resmi.</p>')+'</div>'}
+if(s===3){h+='<div class="card"><h3>Keputusan: apa tindakanmu?</h3>'+['Share agar teman ikut dapat kuota','Abaikan saja','Jangan klik, laporkan pesan, dan beri tahu teman agar tidak tertipu'].map(function(l,i){return '<button class="opt'+(m.a===i?(i===2?' ok':' bad'):'')+'" onclick="S.sim.a='+i+';draw()">'+l+'</button>'}).join('')+(m.a===null?'':m.a===2?'<p><b>Misi selesai! 🎉</b> Kamu melindungi dirimu dan orang lain.</p>':'<p>Belum yang paling bertanggung jawab. Pikirkan dampaknya bagi orang lain, lalu coba lagi.</p>')+'<button onclick="S.sim={s:0,ex:{},mk:{},chk:0,k:null,a:null};draw()">Ulangi simulasi</button></div>'}
+return h+nav(1,1,'Lanjut ke kuis',m.a!==2)},
+function(){var h='<h2>📝 Kuis akhir</h2><p>Jawab semua soal ('+Object.keys(S.qa).length+'/6). Pembahasan muncul setelah kamu mengirim.</p>';
+Q.forEach(function(q,i){h+='<div class="card"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+q.o.map(function(o,j){return '<button class="opt'+(S.qa[i]===j?' sel':'')+'" onclick="S.qa['+i+']='+j+';draw()">'+esc(o)+'</button>'}).join('')+'</div>'});
+return h+'<div class="nav"><button onclick="go(5)">Kembali</button><button class="go" '+(Object.keys(S.qa).length<6?'disabled':'')+' onclick="S.qdone=true;S.tries++;go(7)">Lihat hasil</button></div>'},
+function(){var sc=0,weak={};Q.forEach(function(q,i){if(S.qa[i]===q.c)sc++;else weak[q.g]=1});var sk=Math.round(sc/6*100),pass=sk>=75;
+var h='<h2>🏆 Hasil dan pembahasanmu</h2><div class="score">'+sk+'</div><p>dari 100 · '+(pass?'<b style="color:var(--fact)">Tuntas</b>':'<b style="color:var(--hoax)">Belum tuntas</b>')+' (KKM 75) · percobaan ke-'+S.tries+'</p>';
+if(pass)h+='<div class="badge">Detektif<br>Hoaks</div><p>Kerja bagus! Kamu meraih lencana Detektif Hoaks.</p>';
+var wk=Object.keys(weak);h+=wk.length?'<div class="card"><b>Perlu latihan:</b> '+wk.map(function(g){return GOAL[g]}).join(', ')+'. Buka kembali materi lalu coba lagi.</div>':'<div class="card">Semua tujuan sudah kamu kuasai.</div>';
+Q.forEach(function(q,i){var r=S.qa[i]===q.c;h+='<div class="card '+(r?'ok':'bad')+'"><b>Soal '+(i+1)+': '+(r?'benar':'belum tepat')+'</b><br>'+(r?'':'Jawabanmu: '+esc(q.o[S.qa[i]])+'<br>Jawaban tepat: '+esc(q.o[q.c])+'<br>')+esc(q.e)+'</div>'});
+h+='<div class="nav"><button onclick="S.place={};S.pts=0;S.sel=null;S.qa={};go(4)">Ulangi latihan</button><button onclick="go(3)">Buka materi</button></div><div class="nav"><span></span><button class="go" '+(pass||S.tries>=3?'':'disabled')+' onclick="go(8)">Lanjut ke penutup</button></div>'+(pass||S.tries>=3?'':'<p class="hint">Lanjut aktif setelah tuntas (atau setelah 3 percobaan).</p>');return h},
+function(){return '<h2>🎉 Kita sudah siap! Cek dulu, baru bagikan.</h2><div class="card"><b>Rangkuman</b><br>• Hentikan rantai hoaks dengan cek sebelum membagikan.<br>• Verifikasi dengan CEK: Cari sumber, Evaluasi isi, Konfirmasi silang.<br>• Tindakan tepat melindungi dirimu dan orang lain.</div><label for="rf"><b>Refleksi:</b> apa yang akan berubah dari kebiasaan membagikan pesanmu?</label><textarea id="rf" rows="3"></textarea><div class="card"><b>Tantangan lanjutan</b><br>Periksa satu pesan mencurigakan dengan langkah CEK, lalu unggah hasilnya ke forum kelas (maksimal 1 minggu).</div><button class="go" onclick="S.done=true;draw()">Selesai</button>'+(S.done?'<div class="cert"><p>🏅 Sertifikat Digital</p><h2>'+(esc(S.name)||'Detektif Muda')+'</h2><p>telah menyelesaikan modul <b>Cermat Bermedia: Jangan Asal Share!</b></p><p class="hint">Dikembangkan oleh Jernih Ilham (H0725326) &amp; Sri Karmila (H0725302)</p></div><button onclick="reset()">Mulai ulang modul</button>':'')+'<div class="nav"><button onclick="go(7)">Kembali</button><span></span></div>'}
+];
+function put(b){if(S.sel===null)return;S.place[S.sel]=b;var g=b===MSG[S.sel].a;snd(g?'ok':'bad');if(g)S.pts+=1;S.sel=null;draw()}
+function drop(b,e){e.preventDefault();var i=+e.dataTransfer.getData('t');S.sel=i;put(b)}
+function hint(){S.hints++;S.pts=Math.max(0,S.pts-0.5);draw();document.getElementById('hn').textContent='Petunjuk: Cari sumber → Evaluasi isi → Konfirmasi silang. Cek ada tidaknya sumber, tanggal, dan nada memaksa.'}
+function reset(){S={sim:{s:0,ex:{},mk:{},chk:0,k:null,a:null},n:0,name:'',poll:null,cards:{},cek:null,place:{},sel:null,pts:0,hints:0,qa:{},qdone:false,tries:0,done:false};draw()}
+var AC=null,MUTED=false,LN=-1,COL=['#0a2463','#1b4aa8','#0a2463','#1b4aa8','#0a2463','#1b4aa8','#0a2463','#1b4aa8','#0a2463'];
+function mute(){MUTED=!MUTED;document.getElementById('mu').textContent=MUTED?'🔇':'🔊'}
+function snd(k){if(MUTED)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+var Z={tap:[[600,0,.06,'sine',.08]],ok:[[660,0,.1,'triangle',.2],[880,.1,.2,'triangle',.2]],bad:[[200,0,.18,'sawtooth',.1],[150,.12,.24,'sawtooth',.1]],win:[[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.45]],lose:[[392,0,.2],[330,.2,.2],[262,.4,.35]]};
+(Z[k]||[]).forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+n[1];o.type=n[3]||'triangle';o.frequency.value=n[0];g.gain.setValueAtTime(n[4]||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+n[2]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[2]+.02)})}
+var ANIM=[['❓','Apa itu hoaks?','Hoaks adalah informasi palsu yang dibuat seolah-olah benar. Hoaks menyebar cepat karena banyak orang membagikannya tanpa memeriksa.'],['🚨','Tiga ciri hoaks','Pertama, judul provokatif. Kedua, tanpa sumber yang jelas. Ketiga, memancing emosi agar kamu cepat menyebarkannya.'],['🧭','Langkah CEK','C, cari sumber. E, evaluasi isi. K, konfirmasi silang di situs pemeriksa fakta, misalnya turnbackhoax titik id.'],['✅','Cek dulu, baru bagikan','Sebelum membagikan, lakukan CEK. Jika belum yakin, tunda dulu. Kamu ikut melindungi keluarga dan temanmu.']];
+var AI=0,AP=false,AT=null;
+function paintAnim(){var e=document.getElementById('anim');if(!e)return;var a=ANIM[AI];e.innerHTML='<h3>🎬 Animasi penjelasan ('+(AI+1)+'/4)</h3><div style="text-align:center"><div class="hero" style="font-size:3.4rem">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div><div class="bar" style="background:var(--soft)"><i style="width:'+((AI+1)/4*100)+'%;background:var(--ac)"></i></div><div class="nav" style="margin-top:12px"><button onclick="aPlay()">'+(AP?'⏸ Jeda':'▶ Putar dengan suara')+'</button><span><button onclick="aGo(AI-1)" aria-label="Sebelumnya">⏮</button> <button onclick="aGo(AI+1)" aria-label="Berikutnya">⏭</button></span></div>'}
+function say(){try{speechSynthesis.cancel();if(MUTED)return;var u=new SpeechSynthesisUtterance(ANIM[AI][1]+'. '+ANIM[AI][2]);u.lang='id-ID';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function aGo(i){AI=Math.max(0,Math.min(3,i));paintAnim();if(AP)say()}
+function aPlay(){AP=!AP;clearTimeout(AT);if(AP){say();aLoop()}else{try{speechSynthesis.cancel()}catch(e){}}paintAnim()}
+function aLoop(){AT=setTimeout(function(){if(!AP)return;if(AI<3){AI++;paintAnim();say();aLoop()}else{AP=false;paintAnim()}},9500)}
+function aStop(){AP=false;clearTimeout(AT);try{speechSynthesis.cancel()}catch(e){}}
+var MON=true,MT=null,MS=0,PROG=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function note(f,d,ty,v){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain(),s=c.currentTime;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.02)}
+function mtick(){var ch=PROG[Math.floor(MS/8)%4],i=[0,1,2,1,0,1,2,2][MS%8];note(ch[i],.32,'triangle',.045);if(MS%8===0)note(ch[0]/2,1.1,'sine',.07);if(MS%4===2)note(ch[2]*2,.2,'sine',.02);MS++}
+function startMusic(){if(MT)return;MON=true;MT=setInterval(mtick,310);document.getElementById('mb').style.opacity=1}
+function stopMusic(){clearInterval(MT);MT=null;document.getElementById('mb').style.opacity=.45}
+function music(){if(MT){MON=false;stopMusic()}else{MON=true;startMusic()}}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(MON&&!MT&&b.id!=='mb')startMusic();if(b.id!=='mu'&&b.id!=='mb')snd('tap')});
+function draw(){var ch=LN!==S.n;app.innerHTML=V[S.n]();app.className='';if(ch){void app.offsetWidth;app.className='in'}
+document.documentElement.style.setProperty('--ac',COL[S.n]);document.getElementById('step').textContent='Adegan '+(S.n+1)+' dari 9';document.getElementById('fill').style.width=((S.n+1)/9*100)+'%';
+if(ch&&S.n===7){var s=0;Q.forEach(function(q,i){if(S.qa[i]===q.c)s++});setTimeout(function(){snd(s/6*100>=75?'win':'lose')},250)}if(S.n===3)paintAnim();else aStop();LN=S.n}
+draw();
+</script>
+</body>
+</html>
